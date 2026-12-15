@@ -622,9 +622,9 @@ a {
 }
 
 .app-llista {
-  padding: 4px 10px 10px;
+  padding: 2px 10px 10px;
   display: grid;
-  gap: 9px;
+  gap: 8px;
   animation: desplaca 14s ease-in-out infinite;
 }
 
@@ -633,7 +633,7 @@ a {
     transform: translateY(0);
   }
   45%, 70% {
-    transform: translateY(-235px);
+    transform: translateY(-200px);
   }
   90%, 100% {
     transform: translateY(0);
@@ -644,32 +644,12 @@ a {
   position: absolute;
 }
 
-.seccio-app {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 2px 2px -3px;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--verd);
-}
-
-.seccio-app.nv {
-  color: #D9822B;
-  margin-top: 4px;
-}
-
-.seccio-app .i {
-  width: 12px;
-  height: 12px;
-}
-
-/* Targeta com la de l'app: foto · dades · data. */
+/* Targeta com la de l'app: cartell · dades · data. */
 .targeta-app {
   border-radius: 14px;
   background: #fff;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(31, 42, 36, .08);
+  box-shadow: 0 1px 2px rgba(31, 42, 36, .06), 0 4px 12px rgba(31, 42, 36, .07);
 }
 
 .targeta-app .i {
@@ -682,23 +662,79 @@ a {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  font-size: 8.5px;
+  padding: 3px 9px;
+  font-size: 9px;
   font-weight: 700;
   color: #fff;
   background: #D9822B;
-  white-space: nowrap;
-  overflow: hidden;
 }
 
 .targeta-app .fila {
   display: flex;
-  min-height: 108px;
 }
 
-.targeta-app .foto {
+/* Cartell del mercat (a la foto de l'app hi va el cartell real). */
+.targeta-app .cartell {
   position: relative;
-  flex: 0 0 66px;
+  flex: 0 0 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  text-align: center;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.cartell span {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.cartell b {
+  font-family: var(--serif);
+  font-size: var(--mida, 15px);
+  font-weight: 700;
+}
+
+.cartell i {
+  margin-top: 3px;
+  font-size: 7.5px;
+  font-style: normal;
+  opacity: .85;
+}
+
+.cartell.c1 {
+  color: var(--crema);
+  background:
+    radial-gradient(circle at 50% 118%, rgba(255, 255, 255, .18) 0 42%, transparent 43%),
+    var(--terracota);
+}
+
+.cartell.c2 {
+  color: var(--verd);
+  --mida: 12.5px;
+  background:
+    radial-gradient(circle at 85% 12%, #B9D3BF 0 22%, transparent 23%),
+    #F1E9DD;
+}
+
+.cartell.c3 {
+  color: var(--crema);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, transparent 6px 12px),
+    var(--verd);
+}
+
+.cartell.c4 {
+  color: var(--marro);
+  background:
+    radial-gradient(circle at 20% 90%, #EFD3B2 0 30%, transparent 31%),
+    #FAF0E2;
 }
 
 .targeta-app .entrada {
@@ -707,12 +743,17 @@ a {
   left: 5px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
   background: #fff;
   color: var(--verd);
   box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+
+.targeta-app .entrada .i {
+  width: 10px;
+  height: 10px;
 }
 
 .targeta-app .cos {
@@ -720,14 +761,13 @@ a {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 4px;
-  padding: 7px 6px 5px 8px;
+  padding: 7px 6px 0 9px;
 }
 
 .targeta-app h4 {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.2;
   color: var(--text);
 }
@@ -737,7 +777,7 @@ a {
   align-items: center;
   gap: 2px;
   margin: 0;
-  font-size: 9px;
+  font-size: 9.5px;
   color: var(--text-suau);
   white-space: nowrap;
 }
@@ -752,37 +792,46 @@ a {
   color: var(--text);
 }
 
-.targeta-app .etiq-v {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 6px;
-  border-radius: 8px;
-  font-size: 8.5px;
-  font-weight: 600;
-  color: var(--verd);
-  background: rgba(45, 74, 62, .08);
-  box-shadow: inset 0 0 0 1px rgba(45, 74, 62, .25);
+.targeta-app .xips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
+.targeta-app .etiq-v,
 .targeta-app .hora {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 6px;
-  border-radius: 6px;
-  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 7px;
+  font-size: 8.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.targeta-app .etiq-v {
+  color: var(--verd);
+  background: rgba(45, 74, 62, .08);
+}
+
+.targeta-app .hora {
   color: var(--text);
-  background: var(--linia);
+  background: var(--crema-fosc);
+}
+
+.targeta-app .etiq-v .i,
+.targeta-app .hora .i {
+  width: 10px;
+  height: 10px;
 }
 
 .targeta-app .accions {
   display: flex;
   align-items: center;
-  gap: 7px;
-  align-self: stretch;
-  margin-top: auto;
-  padding-top: 4px;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 5px 0 6px;
   border-top: 1px solid var(--linia);
   color: var(--text-suau);
 }
@@ -794,7 +843,7 @@ a {
 
 .targeta-app .sep {
   width: 1px;
-  height: 11px;
+  height: 10px;
   background: var(--linia);
 }
 
@@ -812,20 +861,22 @@ a {
 }
 
 .targeta-app .data-col {
-  flex: 0 0 42px;
+  flex: 0 0 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: var(--terracota);
-  background: rgba(201, 123, 61, .10);
+  background: #FBF4EC;
+  border-left: 1px solid var(--linia);
   line-height: 1.05;
 }
 
-.targeta-app .data-col .dia {
+.targeta-app .data-col .dia,
+.targeta-app .data-col .mes {
   font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: .6px;
+  letter-spacing: .8px;
 }
 
 .targeta-app .data-col .num {
@@ -833,26 +884,19 @@ a {
   font-weight: 800;
 }
 
-.targeta-app .data-col .mes {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: .8px;
-}
-
 .targeta-app .data-col .cal {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-top: 5px;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
   border-radius: 50%;
-  background: rgba(201, 123, 61, .15);
-  box-shadow: inset 0 0 0 1px rgba(201, 123, 61, .5);
+  box-shadow: inset 0 0 0 1px rgba(201, 123, 61, .45);
 }
 
 .targeta-app .data-col .cal .i {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 
 .f1 {
