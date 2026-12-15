@@ -1519,6 +1519,83 @@ a {
   }
 }
 
+/* ---------------------------------------------------------------------
+   Botó flotant de WhatsApp (només a la portada)
+   --------------------------------------------------------------------- */
+.whatsapp-flotant {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  min-width: 58px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  animation: whatsapp-entra .5s ease-out 1.2s both;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.whatsapp-flotant svg {
+  flex: 0 0 auto;
+}
+
+/* El text només es veu en passar el ratolí (ordinador). */
+.whatsapp-text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width .3s ease;
+}
+
+.whatsapp-flotant:hover,
+.whatsapp-flotant:focus-visible {
+  background: #1EBE5A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .26);
+}
+
+.whatsapp-flotant:hover .whatsapp-text,
+.whatsapp-flotant:focus-visible .whatsapp-text {
+  max-width: 200px;
+  padding-right: 4px;
+}
+
+.whatsapp-flotant:focus-visible {
+  outline: 3px solid var(--verd);
+  outline-offset: 3px;
+}
+
+@keyframes whatsapp-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .whatsapp-flotant {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    height: 54px;
+    min-width: 54px;
+    padding: 0 12px;
+  }
+}
+
 /* Qui ha demanat menys moviment al sistema: sense animacions. */
 @media (prefers-reduced-motion: reduce) {
   *,
