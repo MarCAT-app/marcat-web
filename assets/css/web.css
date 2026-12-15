@@ -610,10 +610,21 @@ a {
   box-shadow: none;
 }
 
+/* La llista llisca per dins d'aquesta finestra: no passa mai per sobre
+   de la capçalera, els filtres ni la barra de baix. */
+.app-contingut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 141px;
+  bottom: 41px;
+  overflow: hidden;
+}
+
 .app-llista {
-  padding: 2px 12px;
+  padding: 4px 10px 10px;
   display: grid;
-  gap: 10px;
+  gap: 9px;
   animation: desplaca 14s ease-in-out infinite;
 }
 
@@ -622,59 +633,226 @@ a {
     transform: translateY(0);
   }
   45%, 70% {
-    transform: translateY(-118px);
+    transform: translateY(-235px);
   }
   90%, 100% {
     transform: translateY(0);
   }
 }
 
+.sprite {
+  position: absolute;
+}
+
+.seccio-app {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 2px -3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--verd);
+}
+
+.seccio-app.nv {
+  color: #D9822B;
+  margin-top: 4px;
+}
+
+.seccio-app .i {
+  width: 12px;
+  height: 12px;
+}
+
+/* Targeta com la de l'app: foto · dades · data. */
 .targeta-app {
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fff;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(31, 42, 36, .08);
 }
 
-.targeta-app .verificat {
-  padding: 4px 10px;
-  font-size: 9.5px;
+.targeta-app .i {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.targeta-app .banner-nv {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 8.5px;
   font-weight: 700;
   color: #fff;
-  background: var(--verd-clar);
+  background: #D9822B;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.targeta-app .fila {
+  display: flex;
+  min-height: 108px;
 }
 
 .targeta-app .foto {
-  height: 74px;
   position: relative;
+  flex: 0 0 66px;
 }
 
-.targeta-app .foto .data {
+.targeta-app .entrada {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--terracota);
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 700;
+  top: 5px;
+  left: 5px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--verd);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
 }
 
 .targeta-app .cos {
-  padding: 8px 10px 10px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 7px 6px 5px 8px;
 }
 
 .targeta-app h4 {
   margin: 0;
-  font-size: 13px;
+  font-size: 11.5px;
+  line-height: 1.2;
   color: var(--text);
 }
 
-.targeta-app p {
-  margin: 2px 0 0;
-  font-size: 10.5px;
+.targeta-app .lloc {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  font-size: 9px;
   color: var(--text-suau);
+  white-space: nowrap;
+}
+
+.targeta-app .lloc .i {
+  color: var(--terracota);
+}
+
+.targeta-app .lloc b {
+  margin-left: 2px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.targeta-app .etiq-v {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--verd);
+  background: rgba(45, 74, 62, .08);
+  box-shadow: inset 0 0 0 1px rgba(45, 74, 62, .25);
+}
+
+.targeta-app .hora {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  color: var(--text);
+  background: var(--linia);
+}
+
+.targeta-app .accions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid var(--linia);
+  color: var(--text-suau);
+}
+
+.targeta-app .accions .i {
+  width: 12px;
+  height: 12px;
+}
+
+.targeta-app .sep {
+  width: 1px;
+  height: 11px;
+  background: var(--linia);
+}
+
+.targeta-app .valor {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.targeta-app .valor .i {
+  color: var(--terracota);
+}
+
+.targeta-app .data-col {
+  flex: 0 0 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--terracota);
+  background: rgba(201, 123, 61, .10);
+  line-height: 1.05;
+}
+
+.targeta-app .data-col .dia {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.targeta-app .data-col .num {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.targeta-app .data-col .mes {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.targeta-app .data-col .cal {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: rgba(201, 123, 61, .15);
+  box-shadow: inset 0 0 0 1px rgba(201, 123, 61, .5);
+}
+
+.targeta-app .data-col .cal .i {
+  width: 12px;
+  height: 12px;
 }
 
 .f1 {
