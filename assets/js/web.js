@@ -24,20 +24,18 @@
     html.classList.add("es-escriptori");
   }
 
-  // A l'iPhone, el botó de la versió web passa al davant i es destaca;
-  // a Android, el de Google Play. A l'ordinador queden tots dos iguals.
+  // A cada mòbil, el botó de la seva botiga va primer i l'altre queda en
+  // segon pla. A l'ordinador, tots dos iguals.
   document.querySelectorAll("[data-descarregues]").forEach(function (grup) {
     var play = grup.querySelector("[data-boto='play']");
-    var web = grup.querySelector("[data-boto='web']");
-    if (!play || !web) return;
+    var ios = grup.querySelector("[data-boto='ios']");
+    if (!play || !ios || !(esIOS || esAndroid)) return;
 
-    if (esIOS) {
-      grup.insertBefore(web, play);
-      web.classList.remove("secundari");
-      web.classList.add("brilla");
-      play.classList.add("secundari");
-      play.classList.remove("brilla");
-    }
+    var propi = esIOS ? ios : play;
+    var altre = esIOS ? play : ios;
+    grup.insertBefore(propi, altre);
+    altre.classList.add("secundari");
+    altre.classList.remove("brilla");
   });
 
   // --- Capçalera amb fons en baixar ------------------------------------

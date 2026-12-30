@@ -7,6 +7,8 @@
   <meta name="description"
     content="MàrCAT és l'app gratuïta per descobrir mercats de segona mà, brocanters, antiguitats i artesania a tot Catalunya. Desa els teus preferits i rep avisos de cada canvi.">
   <meta name="theme-color" content="#2D4A3E">
+  <!-- Banner d'Apple a Safari (iPhone) -->
+  <meta name="apple-itunes-app" content="app-id=6850000572">
 
   <!-- Vista prèvia en compartir l'enllaç (WhatsApp, xarxes...) -->
   <meta property="og:type" content="website">
@@ -31,6 +33,12 @@
 </head>
 <body>
 
+  <!-- Franja de novetat: MàrCAT a l'iPhone (a Android no surt) -->
+  <a class="franja-nova" href="https://apps.apple.com/es/app/id6850000572" target="_blank" rel="noopener">
+    <span class="nou">Nou</span>
+    <span>MàrCAT ja és a l'iPhone. <strong>Descarrega-la</strong></span>
+  </a>
+
   <!-- ============================ CAPÇALERA ============================ -->
   <header class="capcalera">
     <div class="contenidor">
@@ -42,6 +50,7 @@
         <a href="#com-funciona">Com funciona</a>
         <a href="#funcions">Funcions</a>
         <a href="#organitzadors">Organitzadors</a>
+        <a href="premsa.html">Premsa</a>
         <a class="boto-petit" href="#descarrega">Descarrega</a>
       </nav>
     </div>
@@ -74,26 +83,21 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m0 0-3-3m3 3 3-3"/><path d="M10.5 18.5h3"/></svg>
               <span class="boto-text"><small>Per a Android</small>Descarrega-la a Google Play</span>
             </a>
-            <a class="boto secundari" data-boto="web" href="https://app.marcat.app" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5C9.4 18.7 8.1 15.5 8.1 12S9.4 5.3 12 2.5Z"/></svg>
-              <span class="boto-text"><small>Per a iPhone i ordinador</small>Obre l'app web</span>
+            <a class="boto brilla" data-boto="ios"
+              href="https://apps.apple.com/es/app/id6850000572"
+              target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m0 0-3-3m3 3 3-3"/><path d="M10.5 18.5h3"/></svg>
+              <span class="boto-text"><small>Per a iPhone</small>Descarrega-la a l'App Store</span>
             </a>
           </div>
+          <p class="enllac-ordinador">Ets a l'ordinador?
+            <a href="https://app.marcat.app" target="_blank" rel="noopener">Obre MàrCAT al navegador</a></p>
 
-          <!-- Només a iPhone (ho activa web.js) -->
-          <div class="passos-iphone">
-            <strong>A l'iPhone, tindràs MàrCAT com una app més:</strong>
-            <ol>
-              <li>Obre <strong>l'app web</strong> amb Safari.</li>
-              <li>Toca <strong>Compartir</strong> (el quadrat amb la fletxa).</li>
-              <li>Tria <strong>Afegeix a la pantalla d'inici</strong>.</li>
-            </ol>
-          </div>
 
           <!-- Només a l'ordinador (ho activa web.js) -->
           <div class="qr">
-            <img src="assets/img/qr-play.svg" alt="Codi QR per descarregar MàrCAT a Google Play" width="84" height="84">
-            <span>Tens Android? <strong>Escaneja el codi</strong><br>amb el mòbil i descarrega-la.</span>
+            <img src="assets/img/qr-descarrega.svg" alt="Codi QR per descarregar MàrCAT al mòbil" width="84" height="84">
+            <span><strong>Escaneja el codi</strong> amb el mòbil i descarrega-la.<br>Serveix per a Android i iPhone.</span>
           </div>
 
           <div class="xifres">
@@ -225,6 +229,17 @@
       </div>
     </div>
 
+    <!-- ============================== PREMSA ============================== -->
+    <section class="mencions" aria-label="Ens han mencionat">
+      <div class="contenidor">
+        <span class="avantitol">Ens han mencionat</span>
+        <div class="mitjans">
+          <a href="premsa.html">El Periódico</a>
+          <a href="premsa.html">Ràdio Desvern</a>
+        </div>
+      </div>
+    </section>
+
     <!-- =========================== COM FUNCIONA =========================== -->
     <section class="seccio" id="com-funciona">
       <div class="contenidor">
@@ -316,9 +331,9 @@
 
           <article class="caixa ampla apareix" style="--retard:.1s">
             <div class="ico">💻</div>
-            <h3>També a l'iPhone i a l'ordinador</h3>
+            <h3>També a l'ordinador</h3>
             <p>Entra a <a href="https://app.marcat.app" target="_blank" rel="noopener">app.marcat.app</a>
-              i tindràs el mateix, sense instal·lar res.</p>
+              i tindràs els mateixos mercats a la pantalla gran.</p>
           </article>
         </div>
       </div>
@@ -426,11 +441,15 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m0 0-3-3m3 3 3-3"/><path d="M10.5 18.5h3"/></svg>
             <span class="boto-text"><small>Per a Android</small>Descarrega-la a Google Play</span>
           </a>
-          <a class="boto secundari" data-boto="web" href="https://app.marcat.app" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5C9.4 18.7 8.1 15.5 8.1 12S9.4 5.3 12 2.5Z"/></svg>
-            <span class="boto-text"><small>Per a iPhone i ordinador</small>Obre l'app web</span>
+          <a class="boto brilla" data-boto="ios"
+            href="https://apps.apple.com/es/app/id6850000572"
+            target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m0 0-3-3m3 3 3-3"/><path d="M10.5 18.5h3"/></svg>
+            <span class="boto-text"><small>Per a iPhone</small>Descarrega-la a l'App Store</span>
           </a>
         </div>
+        <p class="enllac-ordinador">Ets a l'ordinador?
+          <a href="https://app.marcat.app" target="_blank" rel="noopener">Obre MàrCAT al navegador</a></p>
       </div>
     </section>
 
@@ -453,7 +472,8 @@
         <h4>L'app</h4>
         <ul>
           <li><a href="https://play.google.com/store/apps/details?id=com.mercat.mercat&amp;referrer=utm_source%3Dweb" target="_blank" rel="noopener">Google Play</a></li>
-          <li><a href="https://app.marcat.app" target="_blank" rel="noopener">App web (iPhone i ordinador)</a></li>
+          <li><a href="https://apps.apple.com/es/app/id6850000572" target="_blank" rel="noopener">App Store</a></li>
+          <li><a href="https://app.marcat.app" target="_blank" rel="noopener">Versió per a ordinador</a></li>
           <li><a href="#com-funciona">Com funciona</a></li>
           <li><a href="#organitzadors">Per a organitzadors</a></li>
         </ul>
@@ -461,6 +481,7 @@
       <div>
         <h4>Informació</h4>
         <ul>
+          <li><a href="premsa.html">Premsa</a></li>
           <li><a href="privacitat.html">Política de privacitat</a></li>
           <li><a href="termes.html">Termes i condicions</a></li>
           <li><a href="eliminar-compte.html">Eliminar el compte</a></li>
