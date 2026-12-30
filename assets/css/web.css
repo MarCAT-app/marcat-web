@@ -1818,6 +1818,157 @@ a {
   }
 }
 
+/* ---------------------------------------------------------------------
+   Premsa: mitjans a la portada i pàgina premsa.html
+   --------------------------------------------------------------------- */
+
+.mencions {
+  padding: 76px 0 0;
+  text-align: center;
+}
+
+.mitjans {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 48px;
+}
+
+.mitjans a {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  color: var(--verd);
+  text-decoration: none;
+}
+
+.mitjans a:hover {
+  color: var(--terracota-fosc);
+}
+
+.premsa {
+  padding-top: 56px;
+}
+
+.premsa h1 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--verd);
+  margin: 0 0 14px;
+}
+
+.premsa h1 em {
+  color: var(--terracota);
+}
+
+.noticies {
+  border-top: 1px solid var(--linia);
+}
+
+.noticia {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--linia);
+}
+
+.noticia-cap strong {
+  display: block;
+  color: var(--verd);
+}
+
+.noticia-cap span {
+  font-size: 14px;
+  color: var(--text-suau);
+}
+
+.noticia h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0;
+}
+
+.noticia .enllac {
+  color: var(--terracota-fosc);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kit {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  margin-top: 80px;
+  padding: 48px;
+  border-radius: var(--radi-gran);
+  background: var(--verd);
+  color: var(--crema);
+}
+
+.kit h2 {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.kit p {
+  margin: 0 0 14px;
+}
+
+.kit .contacte {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.kit-xifres {
+  margin: 0;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.kit-xifres div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.kit-xifres dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kit-xifres p {
+  margin: 0;
+  font-size: 14px;
+  opacity: .8;
+}
+
+@media (max-width: 860px) {
+  .noticia,
+  .kit {
+    grid-template-columns: 1fr;
+  }
+
+  .kit {
+    gap: 32px;
+    padding: 32px 24px;
+  }
+}
+
 /* Qui ha demanat menys moviment al sistema: sense animacions. */
 @media (prefers-reduced-motion: reduce) {
   *,
