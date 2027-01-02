@@ -1822,28 +1822,62 @@ a {
    Premsa: mitjans a la portada i pàgina premsa.html
    --------------------------------------------------------------------- */
 
-.mencions {
-  padding: 76px 0 0;
+.noticies-caixes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.noticies-caixes .noticia-caixa {
+  grid-column: auto;
+}
+
+.noticia-caixa {
+  display: flex;
+  flex-direction: column;
+}
+
+.noticia-caixa .mitja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 18px;
+}
+
+.noticia-caixa .mitja strong {
+  color: var(--terracota-fosc);
+}
+
+.noticia-caixa .mitja span {
+  font-size: 14px;
+  color: var(--text-suau);
+}
+
+.noticia-caixa h3 {
+  margin-bottom: 20px;
+}
+
+.noticia-caixa > a {
+  margin-top: auto;
+  color: var(--verd);
+  font-weight: 600;
+}
+
+.totes {
+  margin: 28px 0 0;
   text-align: center;
 }
 
-.mitjans {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 48px;
+.totes a {
+  color: var(--text-suau);
 }
 
-.mitjans a {
-  font-family: var(--serif);
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  color: var(--verd);
-  text-decoration: none;
-}
-
-.mitjans a:hover {
-  color: var(--terracota-fosc);
+@media (max-width: 860px) {
+  .noticies-caixes {
+    grid-template-columns: 1fr;
+  }
 }
 
 .premsa {
